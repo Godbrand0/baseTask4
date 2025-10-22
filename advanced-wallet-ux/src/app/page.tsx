@@ -20,12 +20,12 @@ export default function Home() {
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
             Advanced Wallet UX Demo
           </h1>
-          <p className="text-gray-600">
+          <p className="text-black">
             Base Account Sub Accounts & Spend Permissions
           </p>
         </header>
 
-        <main className="space-y-6">
+        <main className="space-y-6 text-black">
           <WalletConnector onAccountConnected={setAccountInfo} />
           
           {accountInfo && (

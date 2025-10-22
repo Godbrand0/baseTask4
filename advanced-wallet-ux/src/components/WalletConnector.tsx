@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { provider } from '@/lib/base-account';
 
 interface AccountInfo {

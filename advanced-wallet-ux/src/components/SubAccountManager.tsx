@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { provider } from '@/lib/base-account';
 
 interface SubAccount {
@@ -13,11 +13,7 @@ export default function SubAccountManager({ universalAddress }: { universalAddre
   const [subAccount, setSubAccount] = useState<SubAccount | null>(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    checkExistingSubAccount();
-  }, [universalAddress]);
-
-  const checkExistingSubAccount = async () => {
+  const checkExistingSubAccount = useCallback(async () => {
     try {
       const response = await provider.request({
         method: 'wallet_getSubAccounts',
@@ -33,7 +29,11 @@ export default function SubAccountManager({ universalAddress }: { universalAddre
     } catch (error) {
       console.error('Failed to check sub account:', error);
     }
-  };
+  }, [universalAddress]);
+
+  useEffect(() => {
+    checkExistingSubAccount();
+  }, [checkExistingSubAccount]);
 
   const createSubAccount = async () => {
     setLoading(true);
@@ -54,8 +54,8 @@ export default function SubAccountManager({ universalAddress }: { universalAddre
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 max-w-md mx-auto mt-6">
-      <h2 className="text-xl font-bold mb-4">Sub Account Management</h2>
+    <div className=" rounded-lg shadow-md p-6 max-w-md mx-auto mt-6">
+      <h2 className="text-xl text-black font-bold mb-4">Sub Account Management</h2>
       
       {subAccount ? (
         <div className="space-y-3">

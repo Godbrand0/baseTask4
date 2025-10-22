@@ -1,5 +1,5 @@
 import { createBaseAccountSDK } from '@base-org/account';
-import { base, baseSepolia } from 'viem/chains';
+import { baseSepolia } from 'viem/chains';
 
 export const sdk = createBaseAccountSDK({
   appName: 'Advanced Wallet UX Demo',

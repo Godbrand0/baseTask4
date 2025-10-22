@@ -9,8 +9,26 @@ import {
 } from '@base-org/account/spend-permission';
 import { provider } from '@/lib/base-account';
 
+type SpendPermission = {
+  createdAt?: number;
+  permissionHash?: string;
+  signature: string;
+  chainId?: number;
+  permission: {
+    account: string;
+    spender: string;
+    token: string;
+    allowance: string;
+    period: number;
+    start: number;
+    end: number;
+    salt: string;
+    extraData: string;
+  };
+};
+
 export default function SpendPermissions({ accountAddress }: { accountAddress: string }) {
-  const [permission, setPermission] = useState<any>(null);
+  const [permission, setPermission] = useState<SpendPermission | null>(null);
   const [loading, setLoading] = useState(false);
   const [spending, setSpending] = useState(false);
   const [revoking, setRevoking] = useState(false);
@@ -40,7 +58,7 @@ export default function SpendPermissions({ accountAddress }: { accountAddress: s
     return new Date(timestamp * 1000).toLocaleDateString();
   };
 
-  const formatAllowance = (allowance: any) => {
+  const formatAllowance = (allowance: string) => {
     return (Number(allowance) / 1e18).toFixed(4);
   };
 
@@ -59,7 +77,7 @@ export default function SpendPermissions({ accountAddress }: { accountAddress: s
         params: [{
           version: '2.0',
           atomicRequired: true,
-          from: permission.spender,
+          from: permission.permission.spender,
           calls: spendCalls,
         }]
       });
@@ -78,7 +96,10 @@ export default function SpendPermissions({ accountAddress }: { accountAddress: s
     
     setRevoking(true);
     try {
-      await requestRevoke(permission);
+      await requestRevoke({
+        provider,
+        permission
+      });
       setPermission(null);
       alert('Permission revoked successfully!');
     } catch (error) {
@@ -116,13 +137,13 @@ export default function SpendPermissions({ accountAddress }: { accountAddress: s
             <p className="text-sm font-semibold text-blue-800">Permission Active</p>
             <div className="mt-2 space-y-1">
               <p className="text-xs text-gray-600">
-                <span className="font-medium">Allowance:</span> {formatAllowance(permission.allowance)} ETH
+                <span className="font-medium">Allowance:</span> {formatAllowance(permission.permission.allowance)} ETH
               </p>
               <p className="text-xs text-gray-600">
-                <span className="font-medium">Period:</span> {permission.period / 86400} days
+                <span className="font-medium">Period:</span> {permission.permission.period / 86400} days
               </p>
               <p className="text-xs text-gray-600">
-                <span className="font-medium">Valid Until:</span> {formatDate(permission.end)}
+                <span className="font-medium">Valid Until:</span> {formatDate(permission.permission.end)}
               </p>
             </div>
           </div>

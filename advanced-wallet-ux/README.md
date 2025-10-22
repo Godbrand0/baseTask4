@@ -25,12 +25,14 @@ A Next.js application demonstrating Base Account Sub Accounts and Spend Permissi
 npm install
 ```
 
-2. Run the development server:
+2. Run the development server (Express server for demo):
 ```bash
-npm run dev
+npm run dev:server
 ```
 
 3. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+**Note**: The Next.js dev server (`npm run dev`) has system issues in this environment. Use `npm run dev:server` to run the demo successfully.
 
 ## Usage
 
